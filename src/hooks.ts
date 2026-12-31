@@ -3,8 +3,6 @@ import { config } from "../package.json";
 import { initLocale } from "./utils/locale";
 import { createZToolkit } from "./utils/ztoolkit";
 
-let zoteroCustomItemFields: ZoteroCustomItemFields;
-
 async function onStartup() {
 	await Promise.all([
 		Zotero.initializationPromise,
@@ -21,24 +19,26 @@ async function onStartup() {
 
 	initLocale();
 
+	addon.data.ztoolkit = createZToolkit();
+	addon.data.zoteroCustomItemFields = new ZoteroCustomItemFields();
+
 	await onMainWindowLoad(window);
 }
 
 // eslint-disable-next-line @typescript-eslint/require-await
 async function onMainWindowLoad(win: Window): Promise<void> {
-	// Create ztoolkit for every window
-	addon.data.ztoolkit = createZToolkit();
-	zoteroCustomItemFields = new ZoteroCustomItemFields();
+	addon.data.zoteroCustomItemFields?.loadWindow(win);
 }
 
 // eslint-disable-next-line @typescript-eslint/require-await
 async function onMainWindowUnload(win: Window): Promise<void> {
-	zoteroCustomItemFields.unload();
+	addon.data.zoteroCustomItemFields?.unloadWindow(win);
 	ztoolkit.unregisterAll();
 	addon.data.dialog?.window?.close();
 }
 
 function onShutdown(): void {
+	addon.data.zoteroCustomItemFields?.unload();
 	ztoolkit.unregisterAll();
 	addon.data.dialog?.window?.close();
 	// Remove addon object

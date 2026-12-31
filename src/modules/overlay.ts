@@ -72,12 +72,17 @@ export default class ZoteroCustomItemFields {
 		this.addPreferenceUpdateObservers();
 		this.addCustomItemFields();
 		this.addCustomColumns();
-
-		// resgister the locale file so it'll correctly apply to custom item rows
-		// see https://groups.google.com/g/zotero-dev/c/wirqnj_EQUQ/m/ud3k0SpMAAAJ
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-		window.MozXULElement.insertFTLIfNeeded(`${config.addonRef}-addon.ftl`);
 	}
+
+	public loadWindow(win: Window) {
+		// Use Fluent for localization
+		// As mentioned in https://groups.google.com/g/zotero-dev/c/wirqnj_EQUQ/m/ud3k0SpMAAAJ
+		// As seen in https://github.com/zotero/make-it-red/blob/5a7ee1be2f147a327220c1e5a4129d6c6169999c/src-2.0/make-it-red.js#L33
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+		win.MozXULElement.insertFTLIfNeeded("zotero-reading-list-addon.ftl");
+	}
+
+	public unloadWindow(win: Window) {}
 
 	public unload() {
 		this.removePreferenceMenu();

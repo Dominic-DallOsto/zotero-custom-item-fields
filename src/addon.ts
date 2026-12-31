@@ -3,6 +3,7 @@ import { DialogHelper } from "zotero-plugin-toolkit";
 import { createZToolkit } from "./utils/ztoolkit";
 import hooks from "./hooks";
 import prefsMenu from "./prefs-menu";
+import ZoteroCustomItemFields from "./modules/overlay";
 
 class Addon {
 	public data: {
@@ -19,6 +20,7 @@ class Addon {
 			rows: Array<{ [dataKey: string]: string }>;
 		};
 		dialog?: DialogHelper;
+		zoteroCustomItemFields?: ZoteroCustomItemFields;
 	};
 	// Lifecycle hooks
 	public hooks: typeof hooks;
